@@ -1,7 +1,7 @@
 {
   "title": "3D Wave-Number Increasing Stability: Nonlinear Kerr-Maxwell (Theorem K_k) and Fixed-Domain Linear Helmholtz (Lean 4.36.0)",
   "upload_type": "software",
-  "description": "Standalone 204-module Lean 4.36.0 + Mathlib formalization of wavenumber-explicit increasing stability for 3D nonlinear Kerr-Maxwell (Theorem K_k with k-independent constants and non-vacuity) and fixed-domain 3D linear Helmholtz (first Lean formalization of Isakov 2011 / Krupchyk-Uhlmann 2019 \u00a74).",
+  "description": "Standalone 129-module Lean 4.36.0 + Mathlib formalization of wavenumber-explicit increasing stability for 3D nonlinear Kerr-Maxwell (Theorem K_k with k-independent constants and non-vacuity) and fixed-domain 3D linear Helmholtz (first Lean formalization of Isakov 2011 / Krupchyk-Uhlmann 2019 \u00a74).",
   "creators": [
     {
       "name": "Niedzielski, Skyler"

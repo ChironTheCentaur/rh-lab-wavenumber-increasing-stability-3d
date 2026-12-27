@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: 3D Wave-Number Increasing Stability — Nonlinear Kerr-Maxwell (Theorem K_k) and Fixed-Domain Linear Helmholtz
-  description: 'Standalone 204-module Lean 4 (v4.36.0) + Mathlib formalization establishing wavenumber-explicit increasing stability for two 3D inverse wave problems: (1) Nonlinear time-harmonic Kerr-Maxwell on the PEC cube Q = (0, pi)^3 (Theorem K_k), proving ||q - q''||_(L^2(Q)) <= C_1 (1 + k)^26 delta^(2/5) + C_2 (k + log(1/delta))^(-4) with all constants C_1, C_2, r_1, c_0 independent of k at every spectral-gap wavenumber k (||n|^2 - k^2| >= 1/2), together with strong non-vacuity producing distinct pairs q != q'' at every gap k; and (2) Linear 3D Helmholtz on one fixed domain Omega (first Lean formalization of Isakov 2011 / Krupchyk-Uhlmann 2019 §4), proving explicit Krupchyk-Uhlmann increasing stability (error rate (log(1/delta) + 8 L |k|)^(-2 alpha/(2 alpha + 3))) and k-explicit logarithmic stability from weak H^1(Omega) Cauchy data with zero non-resonance assumption.'
+  description: 'Standalone 129-module Lean 4 (v4.36.0) + Mathlib formalization establishing wavenumber-explicit increasing stability for two 3D inverse wave problems: (1) Nonlinear time-harmonic Kerr-Maxwell on the PEC cube Q = (0, pi)^3 (Theorem K_k), proving ||q - q''||_(L^2(Q)) <= C_1 (1 + k)^26 delta^(2/5) + C_2 (k + log(1/delta))^(-4) with all constants C_1, C_2, r_1, c_0 independent of k at every spectral-gap wavenumber k (||n|^2 - k^2| >= 1/2), together with strong non-vacuity producing distinct pairs q != q'' at every gap k; and (2) Linear 3D Helmholtz on one fixed domain Omega (first Lean formalization of Isakov 2011 / Krupchyk-Uhlmann 2019 §4), proving explicit Krupchyk-Uhlmann increasing stability (error rate (log(1/delta) + 8 L |k|)^(-2 alpha/(2 alpha + 3))) and k-explicit logarithmic stability from weak H^1(Omega) Cauchy data with zero non-resonance assumption.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -53,7 +53,7 @@ automation:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: cloud Linux VM
-    prompting_notes: 'Complete 204-module wavenumber-increasing stability stack: k-uniform PEC Wiener-algebra Kerr-Maxwell forward solver under KGap k (c_k <= 14), k-uniform polarization/Green/Lemma E_K/Lemma P_K/Lemma S estimates, Theorem K_k assembly KerrKAssembly3D.kerrStabThmKk and distinct-pair non-vacuity KerrKNonVacuity3D.kerrStabThmKk_hyp_nonempty; plus weak H^1(Omega) fixed-domain Helmholtz Cauchy data, frame-change invariance, pointwise CGO Fourier bounds, and fixed-domain KU/log stability.'
+    prompting_notes: 'Complete 129-module wavenumber-increasing stability stack: k-uniform PEC Wiener-algebra Kerr-Maxwell forward solver under KGap k (c_k <= 14), k-uniform polarization/Green/Lemma E_K/Lemma P_K/Lemma S estimates, Theorem K_k assembly KerrKAssembly3D.kerrStabThmKk and distinct-pair non-vacuity KerrKNonVacuity3D.kerrStabThmKk_hyp_nonempty; plus weak H^1(Omega) fixed-domain Helmholtz Cauchy data, frame-change invariance, pointwise CGO Fourier bounds, and fixed-domain KU/log stability.'
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
 fidelity:
@@ -91,5 +91,5 @@ alignment:
     module: Palomar.Solution
     status: proved
     note: Direct proof from HelmholtzFixedDomainStability3D.helmholtz_log_stability_fixedDomain_hyps_consistent.
-acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); 204 self-contained modules with zero external MathlibExt dependencies.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); 129 self-contained modules with zero external MathlibExt dependencies.
 related_formalizations: []

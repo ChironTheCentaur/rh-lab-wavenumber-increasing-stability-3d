@@ -1,6 +1,6 @@
 # 3D Wave-Number Increasing Stability: Nonlinear Kerr–Maxwell (`Theorem K_k`) and Fixed-Domain Linear Helmholtz (Lean 4.36.0)
 
-Standalone, axiom-clean, 204-module Lean 4.36.0 + Mathlib formalization establishing **wavenumber-explicit increasing stability** for two 3D inverse wave problems:
+Standalone, axiom-clean, 129-module Lean 4.36.0 + Mathlib formalization establishing **wavenumber-explicit increasing stability** for two 3D inverse wave problems:
 
 1. **`kerr_maxwell_increasing_stability_3d` (`Theorem K_k`):** For 3D nonlinear time-harmonic Kerr–Maxwell `∇ × ∇ × u - k² u + q |u|² u = 0` on `Q = (0, π)³`, proves
    ```text

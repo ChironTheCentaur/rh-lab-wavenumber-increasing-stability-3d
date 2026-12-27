@@ -11,10 +11,8 @@ module
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import MathlibExt.Analysis.Fourier.FractalUncertaintyFUP
-public import MathlibExt.Analysis.InnerProductSpace.AlmostMathieuTenMartini
 public import MathlibExt.Analysis.Scattering.BeltramiCGOInversion
 public import MathlibExt.Analysis.Scattering.InverseBornSeries
-public import MathlibExt.Geometry.SpherePackingDensityFourThreePointCert
 
 /-!
 # Closed-Form Super-Resolved Nonlinear Diffraction Tomography & Multi-Pillar Convergence
@@ -73,17 +71,11 @@ namespace MathlibExt.Analysis.Scattering.DiffractionTomographyConvergence
 open MeasureTheory FourierTransform Metric Set Filter Topology
 open scoped ENNReal Pointwise
 
-open MathlibExt.Analysis.BeurlingAhlfors
-open MathlibExt.Analysis.BeurlingAhlforsSharpBound
 open MathlibExt.Analysis.Fourier.FractalUncertaintyPrelims
 open MathlibExt.Analysis.Fourier.FractalUncertaintyFUP
-open MathlibExt.Analysis.InnerProductSpace.AlmostMathieu
-open MathlibExt.Analysis.InnerProductSpace.AlmostMathieuTenMartini
 open MathlibExt.Analysis.Scattering.InverseBornSeries
 open MathlibExt.Analysis.Scattering.InverseBornSeries.LippmannSchwingerSystem
 open MathlibExt.Analysis.Scattering.BeltramiCGOInversion
-open MathlibExt.Geometry.SpherePackingDensityFourWanted
-open MathlibExt.Geometry.SpherePackingDensityFourThreePointCert
 
 /-- Complex-valued `L²(ℝᵈ)` Hilbert space with respect to Lebesgue measure `volume`. -/
 abbrev L2R (d : ℕ) := Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin d)))
@@ -558,86 +550,5 @@ theorem nonlinear_diffraction_tomography_closedForm_superResolution (ν : ℝ) (
     nonlinear_diffraction_tomography_of_contraction hX hY hnorm hCh_lt S hfirst⟩
 
 end NonlinearSuperResolution
-
-/-! ### Section 4: Multi-Pillar Convergence (Pillars #4, #5, #6A, #6B & Bridge 4 Rungs 1–3) -/
-
-section GrandConvergence
-
-/-- **Pillar #4 Discrete 4D Scatterer-Packing Density Bound:**
-Any packing of non-overlapping spherical scatterers in `ℝ⁴` obeys the sharp Cohn–de Laat–Salmon
-three-point SDP upper bound `δ₄ ≤ 0.13029`, `Δ₄ ≤ (π² / 2) * 0.13029`, strictly sharpening
-`dLOV2014` (`0.130587`). -/
-theorem fourDim_scatterer_packing_density_bound :
-    spherePackingDensity4 ≤ ENNReal.ofReal ((Real.pi ^ 2 / 2) * ((13029 : ℝ) / 100000)) ∧
-    centerDensity4 ≤ ENNReal.ofReal ((13029 : ℝ) / 100000) ∧
-    ((13029 : ℝ) / 100000 < 130587 / 1000000) :=
-  ⟨spherePackingDensity4_le_threePoint, centerDensity4_le_threePoint, by norm_num⟩
-
-/-- **Pillar #6A Quasiperiodic Bragg-Scattering Cantor Spectrum:**
-For every irrational spatial frequency `α`, every nonzero modulation `coupling ≠ 0`, and every
-phase `θ`, the 1D almost Mathieu quasiperiodic Bragg-scattering operator on `ℓ²(ℤ, ℂ)` has a
-nonempty, compact, perfect, totally disconnected Cantor spectrum. -/
-theorem quasiperiodic_bragg_cantor_spectrum {α coupling θ : ℝ}
-    (hα : Irrational α) (hc : coupling ≠ 0) :
-    ∃ H : EllTwo →L[ℂ] EllTwo,
-      (∀ (u : EllTwo) (n : ℤ),
-        H u n =
-          u (n + 1) + u (n - 1) +
-            ((2 * coupling * Real.cos (2 * Real.pi * (θ + (n : ℝ) * α) : ℝ) : ℂ) * u n)) ∧
-      (spectrum ℂ H).Nonempty ∧
-      IsCompact (spectrum ℂ H) ∧
-      Perfect (spectrum ℂ H) ∧
-      IsTotallyDisconnected (spectrum ℂ H) :=
-  ten_martini_unconditional hα hc
-
-/-- **Grand Multi-Pillar Convergence Theorem for Closed-Form Nonlinear Diffraction Tomography:**
-Simultaneously certifies all five formal pillars converging onto the closed-form solution of the
-nonlinear inverse scattering problem of diffraction tomography:
-
-1. **Rung 1 + Pillar #6B (Cohen Higher-Dim FUP)**: For every dimension `d` and porosity `ν > 0`,
-   closed-form FUP-preconditioned Inverse Born super-resolution strictly beyond the Ewald limit.
-2. **Rung 1 (Euclidean Fourier Diffraction Theorem, `d ≥ 2`)**: Full Ewald-ball coverage
-   `‖ξ‖ ≤ 2k` via unit wavevector pairs `ω, θ ∈ S^{d-1}`.
-3. **Rung 2 + Pillar #5 (Sharp Beurling–Ahlfors `‖B‖_p ≤ 1.547(p* - 1)`)**: Sharp `L^p(ℂ)`
-   closed-form Beltrami & conjugate-linear Astala–Päivärinta inversion strictly beating
-   Bañuelos–Janakiraman (`1.575`), plus global `L²(ℂ)` inversion for all `‖μ‖_∞ < 1`.
-4. **Pillar #4 (Sharp 4D 3-Point SDP)**: `δ₄ ≤ 0.13029`, `Δ₄ ≤ (π²/2) · 0.13029`.
-5. **Pillar #6A (Avila–Jitomirskaya Ten Martini)**: Unconditional Cantor spectrum for all
-   irrational quasiperiodic Bragg-scattering Hamiltonians. -/
-theorem grand_diffraction_tomography_pillar_convergence (d : ℕ) (hd : 2 ≤ d)
-    (ν : ℝ) (hν : 0 < ν) :
-    -- (1) Closed-form FUP super-resolved nonlinear diffraction tomography (Rung 1 × Pillar #6B)
-    (∃ (β C h₀ : ℝ), 0 < β ∧ 0 < C ∧ 0 < h₀ ∧ h₀ ≤ 1 / 100 ∧
-      ∀ (h : ℝ) (X Y : Set (EuclideanSpace ℝ (Fin d)))
-        (hX : MeasurableSet X) (hY : MeasurableSet Y),
-        h ∈ Set.Ioo 0 h₀ →
-        X ⊆ cube (-1) 1 → PorousOnBalls ν h 1 X →
-        Y ⊆ cube (-h⁻¹) h⁻¹ → PorousOnLines ν 1 h⁻¹ Y →
-        ‖spatialProj X hX * spectralProj Y hY‖ ≤ C * h ^ β ∧ C * h ^ β < 1) ∧
-    -- (2) Full Ewald-ball coverage in ℝᵈ (Rung 1)
-    (∀ (k : ℝ), 0 < k → ∀ ξ : EuclideanSpace ℝ (Fin d), ‖ξ‖ ≤ 2 * k →
-      ∃ ω θ : EuclideanSpace ℝ (Fin d), ‖ω‖ = 1 ∧ ‖θ‖ = 1 ∧ k • (ω - θ) = ξ) ∧
-    -- (3) Pillar #5 sharp 1.547 Beurling–Ahlfors bound beating Bañuelos–Janakiraman 1.575 (Rung 2)
-    (∀ (p : ℝ) (hp : 1 < p) [Fact (1 ≤ ENNReal.ofReal p)],
-      ‖beurlingCLM p hp‖ ≤ (1547 / 1000 : ℝ) * (pstar p - 1) ∧
-      ((1575 / 1000 : ℝ) * (pstar p - 1))⁻¹ < (sharpBeurlingConst p)⁻¹) ∧
-    -- (4) Pillar #4 sharp 4D 3-point SDP sphere-packing bound δ₄ ≤ 0.13029
-    (spherePackingDensity4 ≤ ENNReal.ofReal ((Real.pi ^ 2 / 2) * ((13029 : ℝ) / 100000)) ∧
-      centerDensity4 ≤ ENNReal.ofReal ((13029 : ℝ) / 100000)) ∧
-    -- (5) Pillar #6A unconditional Ten Martini Cantor spectrum
-    (∀ (α coupling θ : ℝ), Irrational α → coupling ≠ 0 →
-      ∃ H : EllTwo →L[ℂ] EllTwo,
-        (∀ (u : EllTwo) (n : ℤ),
-          H u n = u (n + 1) + u (n - 1) +
-            ((2 * coupling * Real.cos (2 * Real.pi * (θ + (n : ℝ) * α) : ℝ) : ℂ) * u n)) ∧
-        (spectrum ℂ H).Nonempty ∧ IsCompact (spectrum ℂ H) ∧
-        Perfect (spectrum ℂ H) ∧ IsTotallyDisconnected (spectrum ℂ H)) :=
-  ⟨fup_spatial_spectral_contraction (d := d) ν hν,
-   fun _ hk _ hξ => ewald_ball_coverage hd hk hξ,
-   fun _ hp _ => ⟨norm_beurlingCLM_le_sharp hp, sharpBeltramiWindow_strictly_beats_BJ hp⟩,
-   ⟨spherePackingDensity4_le_threePoint, centerDensity4_le_threePoint⟩,
-   fun _ _ _ hα hc => ten_martini_unconditional hα hc⟩
-
-end GrandConvergence
 
 end MathlibExt.Analysis.Scattering.DiffractionTomographyConvergence

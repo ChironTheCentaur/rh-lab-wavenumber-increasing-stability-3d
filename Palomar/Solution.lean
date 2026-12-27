@@ -209,7 +209,8 @@ theorem helmholtz_fixed_domain_increasing_stability_ku_3d
   have h := MathlibExt.Analysis.Scattering.HelmholtzFixedDomainStability3D.helmholtz_increasing_stability_KU_fixedDomain
     hX hR hXsub k η₁ η₂ hRL hM₁ hM₂ hδ0 b₀ hXΩ hΩR hR'L (hasDomDataDistLe_to_lib hdata)
     hα hSH hsob_int hsob_le hℓ1 hℓ2 hℓ3
-  simpa only [MeasureTheory.Lp.norm_toLp] using h
+  rw [MeasureTheory.Lp.norm_toLp] at h
+  exact h
 
 theorem helmholtz_fixed_domain_log_stability_3d
     {X : Set E3} (hX : MeasurableSet X) {R : ℝ} (hR : 0 < R)
@@ -235,7 +236,8 @@ theorem helmholtz_fixed_domain_log_stability_3d
   have h := MathlibExt.Analysis.Scattering.HelmholtzFixedDomainStability3D.helmholtz_log_stability_fixedDomain
     hX hR hXsub k η₁ η₂ hRL hM₁ hM₂ hδ0 b₀ hXΩ hΩR hR'L (hasDomDataDistLe_to_lib hdata)
     hα hSH hsob_int hsob_le hℓ1 hℓ2 hℓ3
-  simpa only [MeasureTheory.Lp.norm_toLp] using h
+  rw [MeasureTheory.Lp.norm_toLp] at h
+  exact h
 
 theorem helmholtz_fixed_domain_hyps_consistent_3d
     {X : Set E3} (hX : MeasurableSet X) (k : ℝ) (η : LInfE3 X) {L α : ℝ} (hL : 0 < L)
