@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 3D Wave-Number Increasing Stability — Nonlinear Kerr-Maxwell (Theorem K_k) and Fixed-Domain Linear Helmholtz
+  description: 'Standalone 204-module Lean 4 (v4.36.0) + Mathlib formalization establishing wavenumber-explicit increasing stability for two 3D inverse wave problems: (1) Nonlinear time-harmonic Kerr-Maxwell on the PEC cube Q = (0, pi)^3 (Theorem K_k), proving ||q - q''||_(L^2(Q)) <= C_1 (1 + k)^26 delta^(2/5) + C_2 (k + log(1/delta))^(-4) with all constants C_1, C_2, r_1, c_0 independent of k at every spectral-gap wavenumber k (||n|^2 - k^2| >= 1/2), together with strong non-vacuity producing distinct pairs q != q'' at every gap k; and (2) Linear 3D Helmholtz on one fixed domain Omega (first Lean formalization of Isakov 2011 / Krupchyk-Uhlmann 2019 §4), proving explicit Krupchyk-Uhlmann increasing stability (error rate (log(1/delta) + 8 L |k|)^(-2 alpha/(2 alpha + 3))) and k-explicit logarithmic stability from weak H^1(Omega) Cauchy data with zero non-resonance assumption.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math-ph
+  msc2020:
+  - 35R30
+  - 35Q61
+  - 35J05
+  - 35B35
+sources:
+- title: Stability estimates for partial data inverse problems for Schrodinger operators in the high frequency limit
+  authors:
+  - Katya Krupchyk
+  - Gunther Uhlmann
+  type: paper
+  location: Journal des Mathematiques Pures et Appliquees 126 (2019), 273-291; doi:10.1016/j.matpur.2019.02.017
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Theorems 3-5 give a first Lean formalization of the Krupchyk-Uhlmann §4 high-frequency increasing stability architecture on one fixed domain Omega (no non-resonance assumption), with explicit e^(4 L |k|) sqrt(delta) data factor and (log(1/delta) + 8 L |k|)^(-2 alpha/(2 alpha + 3)) error rate.
+- title: Increasing stability for the Schrodinger potential from the Dirichlet-to-Neumann map
+  authors:
+  - Victor Isakov
+  type: paper
+  location: Discrete and Continuous Dynamical Systems - Series S 4 (2011), no. 3, 631-640; doi:10.3934/dcdss.2011.4.631
+  relationship: adapts
+  author_endorsement: n/a
+  note: Foundational wavenumber-increasing stability paradigm for 3D Helmholtz/Schrodinger inverse problems, realized here both for fixed-domain linear Helmholtz (Theorems 3-5) and extended to nonlinear time-harmonic Kerr-Maxwell on the PEC cube (Theorem K_k, Theorems 1-2).
+completeness:
+  scope: complete
+  note: All 5 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: 'Complete 204-module wavenumber-increasing stability stack: k-uniform PEC Wiener-algebra Kerr-Maxwell forward solver under KGap k (c_k <= 14), k-uniform polarization/Green/Lemma E_K/Lemma P_K/Lemma S estimates, Theorem K_k assembly KerrKAssembly3D.kerrStabThmKk and distinct-pair non-vacuity KerrKNonVacuity3D.kerrStabThmKk_hyp_nonempty; plus weak H^1(Omega) fixed-domain Helmholtz Cauchy data, frame-change invariance, pointwise CGO Fourier bounds, and fixed-domain KU/log stability.'
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: (1) Theorem K_k (Theorems 1-2) holds on the PEC cube Q = (0, pi)^3 for real lossless C^4 Kerr coefficients q in KClass a M supported in [a, pi - a]^3 and spectral-gap wavenumbers k > 0 satisfying KGap k (||n|^2 - k^2| >= 1/2 for all n in Z^3); constants C_1, C_2, r_1, c_0 are existential and k-independent, so at optimal k* ~ delta^(-1/75) the error improves asymptotically from (log(1/delta))^(-4) to Holder delta^(4/75); (2) Theorems 3-5 state fixed-domain linear Helmholtz stability for potentials q = k^2 1_X eta with a priori Hdot^alpha bound S_H and weak H^1(Omega) data proximity on one fixed domain Omega (X subseteq Omega subseteq closedBall 0 R'', 2 R'' < L, no non-resonance assumption); in Theorem 3 the k-gain should be read with a fixed potential bound M_q (M = M_q / k^2, k != 0) so helmCE is k-free.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero native_decide, and strictly standard axioms.
+alignment:
+  namespace: WavenumberIncreasingStability3DChallenge
+  statements:
+  - source: Theorem K_k — Wavenumber-increasing stability for 3D nonlinear Kerr-Maxwell on the PEC cube with k-independent constants
+    lean: WavenumberIncreasingStability3DChallenge.kerr_maxwell_increasing_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from KerrKAssembly3D.kerrStabThmKk.
+  - source: Strong non-vacuity for Theorem K_k producing distinct pairs q != q'' at every spectral-gap wavenumber k
+    lean: WavenumberIncreasingStability3DChallenge.kerr_maxwell_increasing_stability_nonvacuity_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from KerrMaxwellForward3D.kerrStabThmKk_hyp_nonempty.
+  - source: Fixed-domain 3D linear Helmholtz increasing stability of Krupchyk-Uhlmann / Isakov type (first Lean formalization)
+    lean: WavenumberIncreasingStability3DChallenge.helmholtz_fixed_domain_increasing_stability_ku_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from HelmholtzFixedDomainStability3D.helmholtz_increasing_stability_KU_fixedDomain.
+  - source: Fixed-domain 3D linear Helmholtz k-explicit logarithmic L^2 stability
+    lean: WavenumberIncreasingStability3DChallenge.helmholtz_fixed_domain_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from HelmholtzFixedDomainStability3D.helmholtz_log_stability_fixedDomain.
+  - source: Consistency witness for fixed-domain Helmholtz stability hypotheses
+    lean: WavenumberIncreasingStability3DChallenge.helmholtz_fixed_domain_hyps_consistent_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from HelmholtzFixedDomainStability3D.helmholtz_log_stability_fixedDomain_hyps_consistent.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); 204 self-contained modules with zero external MathlibExt dependencies.
+related_formalizations: []
